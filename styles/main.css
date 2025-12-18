@@ -3,28 +3,113 @@
     --text-color: black;
 }
 
-*, *::before, *::after{
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
+nav, .navbar {
+    width: 100%;           
+    position: absolute;    
+    top: 0;                
+    left: 0;               
+    display: flex;         
+    align-items: center;   
+    padding: 10px 20px;    
+    z-index: 100;          
+    font-size: 24px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;   
+    overflow: hidden;  
+    
+    background: linear-gradient(to top, #000010, #000022, #000033);
+    background-attachment: fixed; 
+    
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+}
+
+h1 {
+    color: white;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff;
+    z-index: 3;
+    margin: 10px 0;    
+    font-size: 2rem;
+    text-align: center;
+    padding-top: 50px;
+}
+
+p {
+   color: white;
+   font-size: 22px;    
+   padding-top: 10px;  
+   margin: 0;
+   text-align: center;
+}
+
+span {
+    color: red;
+    font-weight: bolder;
+}
+
+#cmt {
+    padding-bottom: 1rem; 
+    padding-top: 1rem;    
+    z-index: 3;
+}
+
+#nav-img {
+    max-width: 80px;      
+    border-radius: 0.5rem;
+    z-index: 3;
+}
+
+#btn-primaryd {
+    padding-top: 10px;
+    padding-bottom: 20px;
+    z-index: 3;
+    justify-content: center;
+    display: flex;
+    gap: 20px;
+}
+
+a {
+    text-decoration: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+a:hover {
+    color: aqua;
+}
 
 #sudoku-grid {
     display: grid;
     grid-template-columns: repeat(9, 40px);
     grid-template-rows: repeat(9, 40px);
     gap: 2px;
-    justify-content: center;
     position: relative;
-    z-index: 2; 
+    justify-content: center;
+    z-index: 10; 
 }
+
 .cell {
     width: 40px;
     height: 40px;
     text-align: center;
     font-size: 18px;
     border: 1px solid black;
+    background-color: white;
 }
-
 
 .cell:focus {
   outline: none; 
@@ -32,12 +117,16 @@
   border: 2px solid white; 
 }
 
-
 .prefilled {
   background-color: #ddd; 
   font-weight: bold;
   color: #000010;
   border: 1px solid #ddd;
+}
+
+.cell.error {
+  background-color: #f8d7da;
+  border: 3px solid red;
 }
 
 .cell:nth-child(3n) {
@@ -53,55 +142,6 @@
     border-bottom: 4px solid black;
 }
 
-#main-title{
-    margin: auto;
-    text-align: center;
-}
-
-#cmt{
-    padding-bottom: 3rem;
-    padding-top: 3rem;
-}
-
-#btn-primaryd{
-    padding-left: 50rem;
-    padding-top: 20px;
-    z-index: 2;
-}
-
-
-#nav-img {
-    max-width: 100px;
-    border-radius: 0.5rem;
-}
-
-a{
-    text-decoration: none;
-    font-size: 30px;
-    color: white;
-}
-
-a:hover{
-    color:aqua;
-}
-
-.navbar-nav{
-    font-size: 32px;
-    gap: 20px;
-}
-
-.icon-link{
-    padding-top: 6px;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  height: 100vh;
-  width: 100vw;
-  background: linear-gradient(to top, #000010, #000022, #000033);
-}
-
 .sky, #stars {
   position: fixed;   
   top: 0;
@@ -112,23 +152,79 @@ body {
   pointer-events: none; 
 }
 
-.sky {
-  z-index: 1;
+#overlay, .overlay {
+    position: fixed;     
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;       
+    z-index: 9999;       
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }
 
-h1{
+.popup {
+    background: linear-gradient(to top, #000010, #000022, #000033);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    min-height: fit-content;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.popup p {
     color: white;
     text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff;
-    z-index: 3;
+    font-size: 24px;
+    margin: 0 0 15px 0;
 }
 
-p{
-   color: white;
-   font-size: 40px;
-   padding-top: 40px;
+.popup button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    cursor: pointer;
 }
 
-span{
-    color: red;
-    font-weight: bolder;
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none; 
+    transition: opacity 2s ease-in-out;
+}
+
+@keyframes popFromCenter {
+    0% {
+        transform: translate(-50%, -50%) scale(0); 
+        opacity: 0;                                
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(1.1); 
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);   
+        opacity: 1;
+    }
+}
+
+
+.center-win-button {
+    position: fixed;        
+    top: 50%;               
+    left: 50%;              
+    z-index: 1000;          
+    
+    
+    animation: popFromCenter 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    
+    
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    background-color: white; 
+    color: black;            
+    border: none;
+    font-size: 24px;         
 }
